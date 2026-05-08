@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Listing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+    <div>
+        <p class="eyebrow">Lifestyle & Utility</p>
+        <h1>Real Estate Listing System</h1>
+        <p class="subtitle">Browse homes, compare prices, and filter listings by BHK, city, and budget.</p>
+    </div>
+    <button id="refreshButton" class="icon-button" title="Refresh listings" aria-label="Refresh listings">Refresh</button>
+</header>
+
+<main class="page-shell">
+    <section class="filter-panel" aria-label="Property filters">
+        <form id="filterForm">
+            <label>
+                BHK Type
+                <select id="bhk">
+                    <option value="">Any</option>
+                    <option value="1 BHK">1 BHK</option>
+                    <option value="2 BHK">2 BHK</option>
+                    <option value="3 BHK">3 BHK</option>
+                    <option value="4 BHK">4 BHK</option>
+                </select>
+            </label>
+
+            <label>
+                Location
+                <input id="location" type="text" placeholder="Example: Bengaluru">
+            </label>
+
+            <label>
+                Min Price
+                <input id="minPrice" type="number" min="0" step="50000" placeholder="3000000">
+            </label>
+
+            <label>
+                Max Price
+                <input id="maxPrice" type="number" min="0" step="50000" placeholder="12000000">
+            </label>
+
+            <label>
+                Sort By
+                <select id="sortBy">
+                    <option value="price">Price</option>
+                    <option value="areaSqFt">Area</option>
+                    <option value="location">Location</option>
+                    <option value="title">Title</option>
+                </select>
+            </label>
+
+            <label>
+                Order
+                <select id="direction">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </label>
+
+            <div class="form-actions">
+                <button type="submit">Apply Filters</button>
+                <button type="button" id="resetButton" class="secondary">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="content-panel" aria-live="polite">
+        <div class="results-header">
+            <div>
+                <h2>Available Properties</h2>
+                <p id="resultSummary">Loading listings...</p>
+            </div>
+            <button id="addSampleButton" class="secondary">Add Demo Listing</button>
+        </div>
+
+        <div id="message" class="message" hidden></div>
+        <div id="propertyGrid" class="property-grid"></div>
+
+        <div class="pagination">
+            <button id="previousPage" class="secondary">Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextPage" class="secondary">Next</button>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
